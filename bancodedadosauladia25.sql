@@ -103,3 +103,31 @@ FROM tb_proprietario p
 INNER JOIN tb_carro c 
     ON p.cd_cpf = c.fk_cd_cpf
 GROUP BY p.nm_proprietario;
+
+SELECT 
+    cd_placa AS 'PLACA',
+    nm_marca AS 'MARCA',
+    nm_modelo AS 'MODELO',
+    vl_fipe AS 'VALOR FIPE'
+FROM tb_carro
+WHERE vl_fipe BETWEEN 50000.00 AND 100000.00;
+
+SELECT 
+    cd_placa AS 'PLACA',
+    nm_marca AS 'MARCA',
+    nm_modelo AS 'MODELO',
+    ds_cor AS 'COR'
+FROM tb_carro
+WHERE ds_cor IN ('Branco', 'Preto', 'Prata');
+
+UPDATE tb_carro
+SET ds_cor = NULL
+WHERE cd_placa = 'GHI9012';
+
+SELECT 
+    cd_placa AS 'PLACA',
+    nm_marca AS 'MARCA',
+    nm_modelo AS 'MODELO',
+    ds_cor AS 'COR'
+FROM tb_carro
+WHERE ds_cor IS NULL;
